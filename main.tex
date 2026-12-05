@@ -1,0 +1,341 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{SimplePlus}
+
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+
+\usepackage{pgfpages}
+%\setbeameroption{show notes on second screen=right}
+%\setbeamertemplate{note page}[plain]
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{tkz-euclide}
+\usepackage{tabularx}
+\usepackage{makecell}
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage[
+    style=abnt,
+    backend=biber,
+    uniquelist=false,
+    sortcites=true
+]{biblatex}
+\addbibresource{referencias.bib}
+
+% Declara caracter unicode
+\DeclareUnicodeCharacter{211D}{\mathbb{R}}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Otimizando o escalonamento de tarefas na indústria de fundição: um estudo de caso}
+
+\author{Aluno: Leandro Lucas de Oliveira Bandeira \\
+        Orientador: Prof. Dr. Anand Subramanian}
+
+\institute
+{
+    Universidade Federal da Paraíba \\
+    Centro de Informática
+}
+\date{28 de novembro de 2026}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Sumário}
+    \tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{Introdução}
+%------------------------------------------------
+
+\subsection{Descrição do problema}
+\begin{frame}{Descrição do problema}
+    \begin{itemize}
+        \item Estudo de caso realizado em uma indústria de fundição no setor da macharia;
+        \item A macharia é responsável pela produção de machos: componentes em areia que, submetidos ao processo de cura dentro das caixas de macho, adquirem geometrias específicas para formar as cavidades internas das peças fundidas \cite{de1978solidificaccao};
+        \item A macharia se divide nos setores: PepSet Carrossel, Cold Box Soprado Sopradora, PepSet Chão, Cold Box 4 e PepSet Pequena;
+        \item Cada setor possui sua peculiaridade no que se refere à quantidade de máquinas e horários de trabalho.
+        \note{O estudo foi realizado em uma indústria de fundição no setor da macharia.\\ Esse setor é responsável pela produção de machos, que são basicamente componentes que são submetidos ao processo de cura dentro da caixa de macho\\ Dentro da empresa, temos alguns setores como pepset carrossel, coldbox sopradora, pepset chao e coldbox 4, cada setor possui sua quantia de máquinas paralelas e turnos trabalhados, tornando cada instância única. Por exemplo, a pepset chao possui duas máquinas paralelas enquanto a pepset carrossel possui 10 máquinas paralelas}
+    \end{itemize}
+\end{frame}
+
+\subsection{Exemplo da produção}
+\begin{frame}{Exemplo da produção}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{imgs/TCC - Diagrama Macharia.drawio.pdf}
+        \caption{Exemplo da produção de machos.}
+        \label{fig:macho}
+    \end{figure}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.3\linewidth]{imgs/macho_real.jpeg}
+        \caption{Exemplo de um macho real. Fonte: \cite{reliance_coremaking_2020}.}
+        \label{fig:macho_real}
+    \end{figure}
+    \note{Basicamente na parte 1 voce tem a caixa de macho, que vamos conhecer no futuro como recurso, dentro dessa caixa colocamos areia, ela é resfriada (tempo de processamento) e então temos o nosso macho que vai formar as estruturas especificas de algum produto metálico.  Perceba que nessa segunda imagem, temos um macho real, o metal liquido vai formar a estrutura porque ela não consegue entrar nas cavidades da areia}
+\end{frame}
+
+\subsection{Cenário real do problema}
+\begin{frame}{Cenário real do problema}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.75\linewidth]{imgs/carrossel.png}
+        \caption{Representação de um PepSet Carrossel na indústria de fundição. Fonte: Adaptado de \cite{neway_sandcore_2023}.}
+        \label{fig:carrosselReal}
+    \end{figure}
+    \note{Aqui ta uma imagem real de um pepset carrossel, no nosso problema esse setor possui 10 espaços, a ideia é que a caixa de macho seja colocada em um desses locais, com a areia dentro e o sistema fica girando ate ocorrer a resfriação que é dado pelo tempo de processamento da tarefa. Como ela vai ficar girando, certos produtos vão saindo, outros vão entrando, temos um sistema de maquinas paralelas. Observação: temos uma perda por conta da parada do equipamento, porém não é levado em consideração}
+\end{frame}
+
+\subsection{Definição do problema}
+\begin{frame}{Definição do problema}
+    \begin{itemize}
+        \item Produção de $n$ tarefas $j \in J$, onde cada uma possui:
+        \begin{itemize}
+            \item Tempo de processamento $p_j$;
+            \item Data de liberação $r_j$;
+            \item Data de entrega $d_j$;
+            \item Recurso de produção $res_j$.
+        \end{itemize}
+        \item O problema possui \textit{setup} dependente da sequência intramáquina e intermáquina;
+        \item O problema pode ser definido como um escalonamento em máquinas paralelas idênticas;
+        \item A definição formal desse problema é dada por: $P \mid r_j, res, s_{ij} \mid \alpha \sum T_j + \beta \sum C_j + W \sum y_j$ \cite{pinedo2016scheduling}.
+    \end{itemize}
+    \note{Dessa forma, estamos resolvendo um problema de produzir $n$ tarefas onde cada uma possui tempo de processamento, data de liberação e data de vencimento. O problema possui setup dependente de sequência porque cada tarefa possui uma caixa de macho atrelada a ela e trocar essa caixa de macho acarreta em setup, detalhe, esse setup se ocorre dentro da mesma máquina vale um certo valor e se as tarefas que possuem o mesmo recurso, são feitos em maquinas diferentes, temos um outro tipo de setup. Então, a ideia é que nas soluções ótimas os jobs com o mesmo recurso tendem a ficar na mesma máquina. Logo, isso se caracteriza como um problema de escalonamento de tarefas, onde devemos minimizar o atraso principalmente e desempatar pelo tempo de término. Além disso, para evitar inviabilidades, podemos não produzir determinadas tarefas. Lembrando que se for não produzir uma tarefa, que ela possua maior data de vencimento, porque se não vira um efeito cascata.}
+\end{frame}
+
+\subsection{Revisão da literatura}
+\begin{frame}{Revisão da literatura}
+    \begin{itemize}
+        \item Esse problema pertence à classe de problemas \textit{Earliness-Tardiness} \cite{kramer2019unified};
+        \item O caso particular desse problema é o $1 \mid \sum w_jT_j$, o que define este problema como $\mathcal{NP}\text{-difícil}$ \cite{lawler1977pseudopolynomial};
+        \item A proposta feita por \textcite{pessoa2010exact} resolve o $P \mid \sum w_jT_j$ com a modelagem de arcos indexados no tempo e relaxação lagrangeana para obter soluções ótimas em tempo computacional aceitável;
+        \item O caso base do problema com restrições de recursos é $P \mid partition \mid \sum C_j$ \cite{janssen2018parallel}.
+    \end{itemize}
+    \note{Pela literatura, a gente percebe que esse problema pertence a classe de earliness-tardiness problems, o qual Kramer e Subramanian fizeram um overview da literatura e uma heuristica unificada para o problema. O caso particular desse problema é o problema de escalonamento de uma máquina com peso no tardiness, o que garante a complexidade de NP-dificil desse problema.
+Bastante esforços foram feitos para resolver esse problema, como visto em Pessoa que utilizou a modelagem de arco indexado no tempo e relaxações lagrangeanas para obter soluções ótimas em um tempo aceitável.
+Porém, esses artigos costumam trabalhar com funções objetivas mais simples e não possuem nossa restrição de recurso, que torna o problema mais complexo.
+Para o problema do recurso, temos que determinar a sequência ótima que minimiza o somatório dos tempos de termino de forma que o recurso não seja um gargalo. Três variações desse problema são NP-dificil, recursos restritos a um subconjunto de máquinas, recursos fixos por maquina e múltiplos recursos por tarefa. O nosso caso é a generalização, onde o recurso pode estar em qualquer máquina e cada tarefa possui um recurso.}
+\end{frame}
+
+%------------------------------------------------
+\section{Objetivos}
+%------------------------------------------------
+
+\subsection{Objetivo geral}
+\begin{frame}{Objetivos}
+    \centering
+    \textbf{Objetivo geral} \\
+    \vspace{0.4cm}
+    Desenvolver um método heurístico eficiente para o problema real de escalonamento \\ em máquinas paralelas idênticas com restrições de recursos.
+
+    \vspace{0.6cm}
+    \textbf{Objetivos específicos}
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item Formular e implementar um modelo de programação linear inteira mista (PLIM) para a obtenção de soluções ótimas em instâncias reais;
+        \item Incorporar estruturas de vizinhança adaptáveis ao problema na meta-heurística;
+        \item Comparar os resultados do algoritmo proposto com as soluções do modelo e com os planejamentos adotados pela empresa.
+    \end{itemize}
+    \note{Temos que determinar um MIP capaz de resolver instancias reais para pequenos casos. Criar uma metaheurística que encontre a solução ótima em instancias pequenas e boas soluções em instancias maiores. E por fim comparar essas soluções com as soluções reais}
+\end{frame}
+
+%------------------------------------------------
+\section{Metodologia}
+%------------------------------------------------
+
+\subsection{Pré-processamento}
+\begin{frame}{Pré-processamento}
+    \begin{itemize}
+        \item O horizonte de planejamento é discretizado em intervalos de $\Delta = 5$ minutos;
+        \item $\mathcal{T} = \{48, 49, 50, \dots, 107, \dots, 1440\}$;
+        \item $\delta = 60$: tempo de \textit{setup} (transferência) para tarefas com o mesmo recurso em máquinas distintas.
+    \end{itemize}
+    \input{tables/table-shifts}
+    \note{Nas instâncias estamos resolvendo um problema semanal de 5 dias úteis, isso significa que nosso último instante de inicio factivel, utilizando uma discretização de 5m é 1440.
+Cada setor mencionado possui variação de acordo com seu turno de operação, por exemplo, o pepset carrossel opera no primeiro e no segundo turno. É importante perceber que os instancias de inicio possíveis não são lineares. Como nosso problema não tem preempção, podemos começar uma produção no último slot do turno, sem parar na hora do intervalo. E por fim, temos o tempo de setup entre tarefas do mesmo recurso, caso haja troca de máquina}
+\end{frame}
+
+\subsubsection{Representação da instância}
+\begin{frame}{Representação da instância}
+    \input{tables/instancia01}
+    \note{Perceba que aqui temos uma representação da instancia, os jobs com release dates, processamento, data de vencimento e id do recurso e a tabela de setup}
+\end{frame}
+
+\subsubsection{Representação da solução}
+\begin{frame}{Representação da solução}
+    \input{figures/sol1}
+    \note{Aqui ta representado a solução}
+\end{frame}
+
+\subsection{Formulação matemática}
+\begin{frame}{Formulação matemática}
+    \textbf{Conjuntos:}
+    \begin{itemize}
+        \item $J$: Conjunto de tarefas;
+        \item $R$: Conjunto de recursos;
+        \item $M$: Conjunto de máquinas;
+        \item $J_r$: Conjunto de tarefas que possuem o recurso $r \in R$;
+        \item $\mathcal{T}$: Conjunto de \textit{slots} de inícios possíveis, baseado nos turnos de operação;
+        \item $\mathcal{T}_j$: Conjunto de \textit{slots} permitidos para a tarefa $j \in J$, definido como $\mathcal{T}_j = \{t \in \mathcal{T} \mid r_j \leq t \leq H - p_j\}$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Formulação matemática}
+    \textbf{Dados de entrada e parâmetros:}
+    \begin{itemize}
+        \item $H$: \textit{Slot} final do horizonte de tempo;
+        \item $r_j$: Data de liberação da tarefa $j \in J$;
+        \item $d_j$: Data de entrega da tarefa $j \in J$;
+        \item $p_j$: Tempo de processamento da tarefa $j \in J$;
+        \item $s_{ij}$: Tempo de \textit{setup} entre a tarefa $i$ e a tarefa $j$;
+        \item $\delta$: Tempo de \textit{setup} utilizado caso $i, j \in J_r \mid i \neq j$ sejam alocados em máquinas diferentes;
+        \item $W$: Peso aplicado na função objetivo caso a tarefa não seja alocada ($W = |J| \times H + 1$);
+        \item $\epsilon$: Parâmetro de desempate ($\epsilon = \frac{1}{W}$).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Formulação matemática}
+    \textbf{Variáveis de decisão:}
+    \begin{itemize}
+        \item $x_{jtm} \in \{0, 1\} \quad \forall j \in J, \forall t \in \mathcal{T}_j, \forall m \in M$: igual a 1 se a tarefa $j$ for iniciada no \textit{slot} de tempo $t$ na máquina $m$, e 0 caso contrário;
+        \item $y_{j} \in \{0, 1\} \quad \forall j \in J$: igual a 1 se a tarefa $j$ não for alocada, e 0 caso contrário;
+        \item $C_j \geq 0 \quad \forall j \in J$: tempo de término da tarefa $j$;
+        \item $T_{j} \geq 0 \quad \forall j \in J$: atraso da tarefa $j$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Formulação matemática}
+    \begin{block}{Função objetivo}
+        \begin{equation}
+            \min \quad \sum_{j \in J} T_j + W\sum_{j \in J} y_j + \epsilon \sum_{j \in J} C_j
+            \label{res_fo}
+        \end{equation}
+    \end{block}
+
+    \begin{block}{Garantia de alocação}
+        \begin{equation}
+            \sum_{t \in \mathcal{T}_j}\sum_{m \in M} x_{jtm} + y_{j} = 1 \quad \forall j \in J
+            \label{res1}
+        \end{equation}
+    \end{block}
+
+    \begin{block}{Desigualdades válidas (unicidade de \textit{slot})}
+        \begin{equation}
+            \sum_{j \in J} \sum_{\substack{t' \in \mathcal{T}_j : \\ t - p_j + 1 \leq t' \leq t}} x_{jt'm} \leq 1 \quad \forall t \in \mathcal{T}, \forall m \in M
+            \label{res2}
+        \end{equation}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Formulação matemática}
+    \begin{block}{\textit{Setup} intramáquina}
+        \begin{equation}
+            \sum_{\substack{h = t - p_j - s_{ji} + 1 \\ h \in \mathcal{T}_j}}^{t + p_i + s_{ij} - 1} x_{jhm} \leq 1 - x_{itm} \quad \forall i, j \in J, i \neq j, \forall m \in M, \forall t \in \mathcal{T}_i
+            \label{res3}
+        \end{equation}
+    \end{block}
+
+    \begin{block}{\textit{Setup} intermáquina (restrição de transferência de recursos)}
+        \begin{equation}
+            x_{itm} + \sum_{\substack{m' \in M \\ m' \neq m}} \sum_{\substack{h = t - p_j - \delta + 1 \\ h \in \mathcal{T}_j}}^{t + p_i + \delta - 1} x_{jhm'} \leq 1
+            \quad \forall r \in R, \forall i, j \in J_r, i \neq j, \forall m \in M, \forall t \in \mathcal{T}_i
+            \label{res4}
+        \end{equation}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Formulação matemática}
+    \begin{block}{Cálculo do tempo de término}
+        \begin{equation}
+            C_j \geq \sum_{t\in \mathcal{T}_j}\sum_{m\in M} (t + p_j) x_{jtm} \quad \forall j\in J
+            \label{res5}
+        \end{equation}
+    \end{block}
+
+    \begin{block}{Cálculo do atraso}
+        \begin{equation}
+            T_j \geq C_j - d_j \quad \forall j\in J
+            \label{res6}
+        \end{equation}
+    \end{block}
+\end{frame}
+
+\subsection{Meta-heurística}
+\begin{frame}{Meta-heurística}
+    \begin{itemize}
+        \item \textit{Iterated Local Search} (ILS);
+        \item Construção baseada em ERD-GRASP;
+        \item Busca local utilizada: \textit{Random Variable Neighborhood Descent} (RVND).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\textit{Iterated Local Search}}
+    \input{algorithms/ils}
+\end{frame}
+
+\begin{frame}{Construção}
+    \input{algorithms/construction}
+\end{frame}
+
+\begin{frame}{Descida Variável em Vizinhança Aleatória (RVND)}
+    \input{algorithms/rvnd}
+\end{frame}
+
+\begin{frame}{Estruturas de vizinhança}
+    \begin{itemize}
+        \item \textit{Swap} intramáquina $(l',l')$;
+        \item \textit{Swap} intermáquina $(l',l')$;
+        \item \textit{$l$-block insertion} intramáquina;
+        \item \textit{$l$-block insertion} intermáquina;
+        \item \textit{$l$-block reverse} intramáquina.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\textit{Swap} intramáquina ($l'=1$)}
+    \input{figures/swap-intra}
+\end{frame}
+
+\begin{frame}{\textit{Swap} intermáquina ($l'=1$)}
+
+\end{frame}
+
+%------------------------------------------------
+\section{Referências}
+%------------------------------------------------
+
+\begin{frame}[allowframebreaks]{Referências}
+    \footnotesize
+    \printbibliography
+\end{frame}
+
+\begin{frame}
+    \Huge{\centerline{\textbf{Obrigado!}}}
+\end{frame}
+
+\end{document}

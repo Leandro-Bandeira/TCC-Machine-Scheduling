@@ -1,0 +1,175 @@
+% Requer no preâmbulo: \usepackage{longtable, booktabs}
+\makeatletter
+\providecommand\@expl@@@mark@update@singlecol@structures@@{}%
+\@ifundefined{patchcmd}{}{%
+  \patchcmd\LT@output{\copy\LT@foot\vss}{\copy\LT@foot\vskip\z@\@plus 1fil\@minus\maxdimen}{}{}%
+  \patchcmd\LT@output{\copy\LT@foot\vss}{\copy\LT@foot\vskip\z@\@plus 1fil\@minus\maxdimen}{}{}%
+  \patchcmd\LT@output{\@makecol\@outputpage}{\@makecol\@expl@@@mark@update@singlecol@structures@@\@outputpage}{}{}%
+  \patchcmd\LT@output{\@makecol\@outputpage}{\@makecol\@expl@@@mark@update@singlecol@structures@@\@outputpage}{}{}%
+}%
+\makeatother
+{\fontsize{7}{8.8}\selectfont
+\setlength{\tabcolsep}{2.8pt}
+\begin{longtable}{@{}rrrrrrrr@{\hspace{6pt}}c@{\hspace{6pt}}rrrrr@{}}
+\caption{Comparativo entre o modelo e a meta-heurística -- instâncias com $n \le 50$} \label{tab:heuristic_vs_mip} \\
+\toprule
+& & & & \multicolumn{4}{c}{Modelo} & & \multicolumn{5}{c}{Meta-heurística} \\
+\cmidrule{5-8} \cmidrule{10-14}
+\# & $n$ & $M$ & $H$ & \makebox[2.8em][c]{FO} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap$_{\text{LB}}$\\(\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tarefas não\\Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\(s)\end{tabular}} & & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Melhor\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap\\Médio$_{\text{UB}}$ (\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média Tarefas\\não Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\Médio (s)\end{tabular}} \\
+\midrule
+\endfirsthead
+
+\toprule
+& & & & \multicolumn{4}{c}{Modelo} & & \multicolumn{5}{c}{Meta-heurística} \\
+\cmidrule{5-8} \cmidrule{10-14}
+\# & $n$ & $M$ & $H$ & \makebox[2.8em][c]{FO} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap$_{\text{LB}}$\\(\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tarefas não\\Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\(s)\end{tabular}} & & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Melhor\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap\\Médio$_{\text{UB}}$ (\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média Tarefas\\não Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\Médio (s)\end{tabular}} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+$1$ & $10$ & $10$ & $766$ & $\mathbf{0.1992}$ & $0.00$ & $\mathbf{0}$ & $67.05$ & & $\mathbf{0.1992}$ & $\mathbf{0.1992}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$2$ & $10$ & $10$ & $190$ & $\mathbf{0.3519}$ & $0.00$ & $\mathbf{0}$ & $24.45$ & & $\mathbf{0.3519}$ & $\mathbf{0.3519}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$3$ & $11$ & $2$ & $261$ & $\mathbf{5744.6804}$ & $0.00$ & $\mathbf{2}$ & $44.25$ & & $\mathbf{5744.6804}$ & $\mathbf{5744.6804}$ & $0.00$ & $\mathbf{2.00}$ & $\mathbf{0.01}$ \\
+$4$ & $11$ & $10$ & $1342$ & $\mathbf{0.5297}$ & $0.00$ & $\mathbf{0}$ & $81.57$ & & $\mathbf{0.5297}$ & $\mathbf{0.5297}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$5$ & $11$ & $1$ & $261$ & $\mathbf{2872.4593}$ & $0.00$ & $\mathbf{1}$ & $56.17$ & & $\mathbf{2872.4593}$ & $\mathbf{2872.4593}$ & $0.00$ & $\mathbf{1.00}$ & $\mathbf{0.00}$ \\
+$6$ & $12$ & $1$ & $190$ & $\mathbf{0.4331}$ & $0.00$ & $\mathbf{0}$ & $15.19$ & & $\mathbf{0.4331}$ & $\mathbf{0.4331}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$7$ & $12$ & $2$ & $261$ & $\mathbf{6266.5484}$ & $0.01$ & $\mathbf{2}$ & $14.92$ & & $\mathbf{6266.5484}$ & $\mathbf{6266.5484}$ & $0.00$ & $\mathbf{2.00}$ & $\mathbf{0.01}$ \\
+$8$ & $13$ & $10$ & $190$ & $\mathbf{0.4359}$ & $0.00$ & $\mathbf{0}$ & $70.08$ & & $\mathbf{0.4359}$ & $\mathbf{0.4359}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$9$ & $13$ & $1$ & $478$ & $\mathbf{0.4191}$ & $0.00$ & $\mathbf{0}$ & $1.53$ & & $\mathbf{0.4191}$ & $\mathbf{0.4191}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$10$ & $14$ & $2$ & $261$ & $\mathbf{7310.5896}$ & $0.00$ & $\mathbf{2}$ & $13.91$ & & $\mathbf{7310.5896}$ & $\mathbf{7310.5896}$ & $0.00$ & $\mathbf{2.00}$ & $\mathbf{0.03}$ \\
+$11$ & $17$ & $1$ & $1342$ & $\mathbf{0.0613}$ & $0.00$ & $\mathbf{0}$ & $114.44$ & & $\mathbf{0.0613}$ & $\mathbf{0.0613}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$12$ & $22$ & $1$ & $190$ & $\mathbf{0.3250}$ & $0.01$ & $\mathbf{0}$ & $2.54$ & & $\mathbf{0.3250}$ & $\mathbf{0.3250}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.05}$ \\
+$13$ & $10$ & $2$ & $1413$ & $\mathbf{70655.3175}$ & $0.00$ & $\mathbf{5}$ & $2.41$ & & $\mathbf{70655.3175}$ & $\mathbf{70655.3175}$ & $0.00$ & $\mathbf{5.00}$ & $\mathbf{0.00}$ \\
+$14$ & $13$ & $10$ & $1342$ & $\mathbf{69788.5380}$ & $0.00$ & $\mathbf{4}$ & $27.08$ & & $\mathbf{69788.5380}$ & $\mathbf{69788.5380}$ & $0.00$ & $\mathbf{4.00}$ & $\mathbf{0.01}$ \\
+$15$ & $10$ & $2$ & $1413$ & $\mathbf{14131.5594}$ & $0.00$ & $\mathbf{1}$ & $5.97$ & & $\mathbf{14131.5594}$ & $\mathbf{14131.5594}$ & $0.00$ & $\mathbf{1.00}$ & $\mathbf{0.01}$ \\
+$16$ & $13$ & $10$ & $1342$ & $\mathbf{0.6670}$ & $0.00$ & $\mathbf{0}$ & $57.11$ & & $\mathbf{0.6670}$ & $\mathbf{0.6670}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$17$ & $12$ & $2$ & $1125$ & $\mathbf{0.4423}$ & $0.00$ & $\mathbf{0}$ & $19.34$ & & $\mathbf{0.4423}$ & $\mathbf{0.4423}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$18$ & $15$ & $10$ & $1054$ & $\mathbf{0.3307}$ & $0.00$ & $\mathbf{0}$ & $230.63$ & & $\mathbf{0.3307}$ & $\mathbf{0.3307}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$19$ & $28$ & $10$ & $478$ & $\mathbf{0.5195}$ & $0.00$ & $\mathbf{0}$ & $241.16$ & & $\mathbf{0.5195}$ & $\mathbf{0.5195}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.16}$ \\
+$20$ & $22$ & $10$ & $478$ & $\mathbf{0.6567}$ & $0.00$ & $\mathbf{0}$ & $24.91$ & & $\mathbf{0.6567}$ & $\mathbf{0.6567}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.06}$ \\
+$21$ & $10$ & $1$ & $478$ & $\mathbf{0.6024}$ & $0.01$ & $\mathbf{0}$ & $0.64$ & & $\mathbf{0.6024}$ & $\mathbf{0.6024}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$22$ & $20$ & $10$ & $190$ & $\mathbf{0.3604}$ & $0.00$ & $\mathbf{0}$ & $124.36$ & & $\mathbf{0.3604}$ & $\mathbf{0.3604}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.06}$ \\
+$23$ & $12$ & $1$ & $190$ & $\mathbf{0.3371}$ & $0.00$ & $\mathbf{0}$ & $1.83$ & & $\mathbf{0.3371}$ & $\mathbf{0.3371}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$24$ & $14$ & $1$ & $549$ & $\mathbf{0.4733}$ & $0.00$ & $\mathbf{0}$ & $160.94$ & & $\mathbf{0.4733}$ & $\mathbf{0.4733}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$25$ & $18$ & $1$ & $478$ & $\mathbf{0.6560}$ & $0.01$ & $\mathbf{0}$ & $231.09$ & & $\mathbf{0.6560}$ & $\mathbf{0.6560}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.03}$ \\
+$26$ & $32$ & $10$ & $190$ & $\mathbf{0.6657}$ & $0.10$ & $\mathbf{0}$ & $3665.17$ & & $\mathbf{0.6657}$ & $\mathbf{0.6657}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.36}$ \\
+$27$ & $11$ & $2$ & $1413$ & $\mathbf{77720.3405}$ & $0.00$ & $\mathbf{5}$ & $1.42$ & & $\mathbf{77720.3405}$ & $\mathbf{77720.3405}$ & $0.00$ & $\mathbf{5.00}$ & $\mathbf{0.00}$ \\
+$28$ & $11$ & $10$ & $1342$ & $\mathbf{132867.1444}$ & $0.00$ & $\mathbf{9}$ & $0.22$ & & $\mathbf{132867.1444}$ & $\mathbf{132867.1444}$ & $0.00$ & $\mathbf{9.00}$ & $\mathbf{0.00}$ \\
+$29$ & $13$ & $1$ & $1342$ & $\mathbf{174470.2071}$ & $0.00$ & $\mathbf{10}$ & $0.02$ & & $\mathbf{174470.2071}$ & $\mathbf{174470.2071}$ & $0.00$ & $\mathbf{10.00}$ & $\mathbf{0.00}$ \\
+$30$ & $11$ & $2$ & $1413$ & $\mathbf{0.4696}$ & $0.01$ & $\mathbf{0}$ & $11.05$ & & $\mathbf{0.4696}$ & $\mathbf{0.4696}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$31$ & $12$ & $10$ & $1342$ & $\mathbf{0.7574}$ & $0.00$ & $\mathbf{0}$ & $42.78$ & & $\mathbf{0.7574}$ & $\mathbf{0.7574}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$32$ & $13$ & $1$ & $1342$ & $\mathbf{0.7165}$ & $0.01$ & $\mathbf{0}$ & $0.50$ & & $\mathbf{0.7165}$ & $\mathbf{0.7165}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$33$ & $10$ & $1$ & $549$ & $\mathbf{0.3974}$ & $0.00$ & $\mathbf{0}$ & $1.42$ & & $\mathbf{0.3974}$ & $\mathbf{0.3974}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$34$ & $17$ & $10$ & $478$ & $\mathbf{0.4089}$ & $0.00$ & $\mathbf{0}$ & $244.89$ & & $\mathbf{0.4089}$ & $\mathbf{0.4089}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.03}$ \\
+$35$ & $10$ & $2$ & $549$ & $\mathbf{0.4735}$ & $0.00$ & $\mathbf{0}$ & $11.82$ & & $\mathbf{0.4735}$ & $\mathbf{0.4735}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$36$ & $10$ & $1$ & $261$ & $\mathbf{0.2968}$ & $0.00$ & $\mathbf{0}$ & $1.63$ & & $\mathbf{0.2968}$ & $\mathbf{0.2968}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$37$ & $17$ & $10$ & $190$ & $\mathbf{0.4256}$ & $0.00$ & $\mathbf{0}$ & $67.56$ & & $\mathbf{0.4256}$ & $\mathbf{0.4256}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$38$ & $11$ & $2$ & $261$ & $\mathbf{220.7577}$ & $0.00$ & $\mathbf{0}$ & $160.51$ & & $\mathbf{220.7577}$ & $\mathbf{220.7577}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$39$ & $15$ & $1$ & $549$ & $\mathbf{0.2604}$ & $0.00$ & $\mathbf{0}$ & $15.14$ & & $\mathbf{0.2604}$ & $\mathbf{0.2604}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$40$ & $14$ & $10$ & $478$ & $\mathbf{0.3965}$ & $0.00$ & $\mathbf{0}$ & $125.45$ & & $\mathbf{0.3965}$ & $\mathbf{0.3965}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$41$ & $14$ & $1$ & $478$ & $\mathbf{0.4984}$ & $0.00$ & $\mathbf{0}$ & $2.74$ & & $\mathbf{0.4984}$ & $\mathbf{0.4984}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$42$ & $20$ & $10$ & $190$ & $\mathbf{0.5527}$ & $0.00$ & $\mathbf{0}$ & $217.01$ & & $\mathbf{0.5527}$ & $\mathbf{0.5527}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.05}$ \\
+$43$ & $15$ & $2$ & $261$ & $\mathbf{0.6535}$ & $0.00$ & $\mathbf{0}$ & $181.11$ & & $\mathbf{0.6535}$ & $\mathbf{0.6535}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.03}$ \\
+$44$ & $5$ & $10$ & $190$ & $\mathbf{0.4837}$ & $0.00$ & $\mathbf{0}$ & $5.06$ & & $\mathbf{0.4837}$ & $\mathbf{0.4837}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$45$ & $12$ & $2$ & $261$ & $\mathbf{0.5302}$ & $0.00$ & $\mathbf{0}$ & $40.61$ & & $\mathbf{0.5302}$ & $\mathbf{0.5302}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$46$ & $17$ & $2$ & $837$ & $\mathbf{1911.5795}$ & $0.00$ & $\mathbf{0}$ & $55.73$ & & $\mathbf{1911.5795}$ & $\mathbf{1911.5795}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.05}$ \\
+$47$ & $23$ & $10$ & $766$ & $\mathbf{2625.8028}$ & $0.00$ & $\mathbf{0}$ & $579.06$ & & $\mathbf{2625.8028}$ & $\mathbf{2625.8028}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.12}$ \\
+$48$ & $12$ & $1$ & $766$ & $\mathbf{732.7688}$ & $0.00$ & $\mathbf{0}$ & $1.13$ & & $\mathbf{732.7688}$ & $\mathbf{732.7688}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$49$ & $26$ & $10$ & $1054$ & $\mathbf{0.3274}$ & $0.00$ & $\mathbf{0}$ & $625.87$ & & $\mathbf{0.3274}$ & $\mathbf{0.3274}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.12}$ \\
+$50$ & $26$ & $1$ & $1054$ & $\mathbf{0.2804}$ & $0.00$ & $\mathbf{0}$ & $60.28$ & & $\mathbf{0.2804}$ & $\mathbf{0.2804}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.11}$ \\
+$51$ & $14$ & $2$ & $549$ & $\mathbf{0.5451}$ & $0.00$ & $\mathbf{0}$ & $44.63$ & & $\mathbf{0.5451}$ & $\mathbf{0.5451}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.03}$ \\
+$52$ & $39$ & $10$ & $478$ & $\mathbf{0.5549}$ & $0.01$ & $\mathbf{0}$ & $1065.30$ & & $\mathbf{0.5549}$ & $\mathbf{0.5549}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.80}$ \\
+$53$ & $14$ & $1$ & $190$ & $\mathbf{0.3097}$ & $0.00$ & $\mathbf{0}$ & $2.37$ & & $\mathbf{0.3097}$ & $\mathbf{0.3097}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$54$ & $13$ & $2$ & $261$ & $\mathbf{0.6915}$ & $0.00$ & $\mathbf{0}$ & $79.29$ & & $\mathbf{0.6915}$ & $\mathbf{0.6915}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$55$ & $28$ & $10$ & $190$ & $\mathbf{0.5048}$ & $0.00$ & $\mathbf{0}$ & $366.70$ & & $\mathbf{0.5048}$ & $\mathbf{0.5048}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.16}$ \\
+$56$ & $30$ & $2$ & $1413$ & $\mathbf{1171.3771}$ & $2.92$ & $\mathbf{0}$ & $3664.25$ & & $\mathbf{1171.3771}$ & $1171.8772$ & $0.04$ & $\mathbf{0.00}$ & $\mathbf{0.72}$ \\
+$57$ & $14$ & $10$ & $1342$ & $\mathbf{0.5060}$ & $0.00$ & $\mathbf{0}$ & $182.00$ & & $\mathbf{0.5060}$ & $\mathbf{0.5060}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$58$ & $12$ & $1$ & $1342$ & $\mathbf{0.5260}$ & $0.01$ & $\mathbf{0}$ & $1.34$ & & $\mathbf{0.5260}$ & $\mathbf{0.5260}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$59$ & $30$ & $1$ & $190$ & $\mathbf{0.4138}$ & $5.00$ & $\mathbf{0}$ & $3601.16$ & & $\mathbf{0.4138}$ & $\mathbf{0.4138}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.25}$ \\
+$60$ & $11$ & $1$ & $261$ & $\mathbf{0.4453}$ & $0.00$ & $\mathbf{0}$ & $4.98$ & & $\mathbf{0.4453}$ & $\mathbf{0.4453}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$61$ & $16$ & $1$ & $190$ & $\mathbf{0.5370}$ & $0.00$ & $\mathbf{0}$ & $34.02$ & & $\mathbf{0.5370}$ & $\mathbf{0.5370}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$62$ & $3$ & $1$ & $261$ & $\mathbf{0.4898}$ & $0.00$ & $\mathbf{0}$ & $0.15$ & & $\mathbf{0.4898}$ & $\mathbf{0.4898}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$63$ & $32$ & $2$ & $261$ & $\mathbf{125295.3409}$ & $3.33$ & $\mathbf{15}$ & $3621.86$ & & $125295.3431$ & $125295.3433$ & $0.00$ & $\mathbf{15.00}$ & $\mathbf{0.27}$ \\
+$64$ & $13$ & $10$ & $190$ & $\mathbf{0.5658}$ & $0.00$ & $\mathbf{0}$ & $59.21$ & & $\mathbf{0.5658}$ & $\mathbf{0.5658}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$65$ & $14$ & $1$ & $261$ & $\mathbf{0.3428}$ & $0.00$ & $\mathbf{0}$ & $11.53$ & & $\mathbf{0.3428}$ & $\mathbf{0.3428}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$66$ & $50$ & $1$ & $190$ & $\mathbf{19002.4833}$ & $36.09$ & $\mathbf{2}$ & $3604.15$ & & $\mathbf{19002.4833}$ & $\mathbf{19002.4833}$ & $0.00$ & $\mathbf{2.00}$ & $\mathbf{2.62}$ \\
+$67$ & $12$ & $10$ & $190$ & $\mathbf{0.2727}$ & $0.00$ & $\mathbf{0}$ & $106.47$ & & $\mathbf{0.2727}$ & $\mathbf{0.2727}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$68$ & $21$ & $10$ & $478$ & $\mathbf{0.6303}$ & $0.00$ & $\mathbf{0}$ & $166.91$ & & $\mathbf{0.6303}$ & $\mathbf{0.6303}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.08}$ \\
+$69$ & $30$ & $1$ & $478$ & $\mathbf{0.6484}$ & $0.24$ & $\mathbf{0}$ & $3601.29$ & & $\mathbf{0.6484}$ & $\mathbf{0.6484}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.22}$ \\
+$70$ & $16$ & $1$ & $549$ & $\mathbf{0.4678}$ & $0.00$ & $\mathbf{0}$ & $8.52$ & & $\mathbf{0.4678}$ & $\mathbf{0.4678}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$71$ & $17$ & $2$ & $261$ & $\mathbf{8876.5500}$ & $0.00$ & $\mathbf{2}$ & $449.12$ & & $\mathbf{8876.5500}$ & $\mathbf{8876.5500}$ & $0.00$ & $\mathbf{2.00}$ & $\mathbf{0.06}$ \\
+$72$ & $21$ & $2$ & $549$ & $\mathbf{29.4882}$ & $3.35$ & $\mathbf{0}$ & $3612.45$ & & $\mathbf{29.4882}$ & $\mathbf{29.4882}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.14}$ \\
+$73$ & $19$ & $10$ & $478$ & $\mathbf{0.6157}$ & $0.00$ & $\mathbf{0}$ & $97.69$ & & $\mathbf{0.6157}$ & $\mathbf{0.6157}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.03}$ \\
+$74$ & $20$ & $1$ & $478$ & $\mathbf{0.4985}$ & $0.00$ & $\mathbf{0}$ & $6.68$ & & $\mathbf{0.4985}$ & $\mathbf{0.4985}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.06}$ \\
+$75$ & $10$ & $1$ & $549$ & $\mathbf{0.5970}$ & $0.00$ & $\mathbf{0}$ & $0.74$ & & $\mathbf{0.5970}$ & $\mathbf{0.5970}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$76$ & $18$ & $1$ & $1413$ & $\mathbf{0.0720}$ & $0.00$ & $\mathbf{0}$ & $410.43$ & & $\mathbf{0.0720}$ & $\mathbf{0.0720}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.04}$ \\
+$77$ & $18$ & $10$ & $1342$ & $\mathbf{0.0387}$ & $0.00$ & $\mathbf{0}$ & $174.08$ & & $\mathbf{0.0387}$ & $\mathbf{0.0387}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.04}$ \\
+$78$ & $36$ & $1$ & $1342$ & $\mathbf{0.1294}$ & $16.08$ & $\mathbf{0}$ & $3612.50$ & & $\mathbf{0.1294}$ & $0.1302$ & $0.55$ & $\mathbf{0.00}$ & $\mathbf{1.01}$ \\
+$79$ & $18$ & $1$ & $1413$ & $\mathbf{0.0720}$ & $0.00$ & $\mathbf{0}$ & $2161.49$ & & $\mathbf{0.0720}$ & $\mathbf{0.0720}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.03}$ \\
+$80$ & $18$ & $10$ & $1342$ & $\mathbf{0.0387}$ & $0.00$ & $\mathbf{0}$ & $195.08$ & & $\mathbf{0.0387}$ & $\mathbf{0.0387}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.04}$ \\
+$81$ & $36$ & $1$ & $1342$ & $\mathbf{378.1036}$ & $32.70$ & $\mathbf{0}$ & $3612.37$ & & $\mathbf{378.1036}$ & $\mathbf{378.1036}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{1.68}$ \\
+$82$ & $26$ & $10$ & $766$ & $\mathbf{0.5978}$ & $0.00$ & $\mathbf{0}$ & $542.89$ & & $\mathbf{0.5978}$ & $\mathbf{0.5978}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.18}$ \\
+$83$ & $12$ & $2$ & $837$ & $\mathbf{0.5486}$ & $0.00$ & $\mathbf{0}$ & $28.12$ & & $\mathbf{0.5486}$ & $\mathbf{0.5486}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$84$ & $16$ & $1$ & $837$ & $\mathbf{0.3814}$ & $0.00$ & $\mathbf{0}$ & $8.07$ & & $\mathbf{0.3814}$ & $\mathbf{0.3814}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+$85$ & $19$ & $1$ & $766$ & $\mathbf{0.4551}$ & $0.00$ & $\mathbf{0}$ & $1.90$ & & $\mathbf{0.4551}$ & $\mathbf{0.4551}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.04}$ \\
+$86$ & $22$ & $2$ & $261$ & $\mathbf{40201.4426}$ & $6.83$ & $\mathbf{7}$ & $3611.21$ & & $40201.4459$ & $40201.4459$ & $0.00$ & $\mathbf{7.00}$ & $\mathbf{0.08}$ \\
+$87$ & $12$ & $1$ & $190$ & $\mathbf{0.3472}$ & $0.00$ & $\mathbf{0}$ & $3.11$ & & $\mathbf{0.3472}$ & $\mathbf{0.3472}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$88$ & $19$ & $1$ & $261$ & $\mathbf{0.4149}$ & $0.00$ & $\mathbf{0}$ & $1212.29$ & & $\mathbf{0.4149}$ & $\mathbf{0.4149}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.04}$ \\
+$89$ & $20$ & $10$ & $190$ & $\mathbf{0.2765}$ & $0.00$ & $\mathbf{0}$ & $49.20$ & & $\mathbf{0.2765}$ & $\mathbf{0.2765}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.07}$ \\
+$90$ & $36$ & $1$ & $190$ & $\mathbf{27364.4681}$ & $41.77$ & $\mathbf{4}$ & $3602.82$ & & $\mathbf{27364.4681}$ & $\mathbf{27364.4681}$ & $0.00$ & $\mathbf{4.00}$ & $\mathbf{0.59}$ \\
+$91$ & $11$ & $1$ & $261$ & $\mathbf{0.2998}$ & $0.00$ & $\mathbf{0}$ & $1.94$ & & $\mathbf{0.2998}$ & $\mathbf{0.2998}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.00}$ \\
+$92$ & $15$ & $2$ & $261$ & $\mathbf{0.7411}$ & $0.00$ & $\mathbf{0}$ & $163.41$ & & $\mathbf{0.7411}$ & $\mathbf{0.7411}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.04}$ \\
+$93$ & $27$ & $10$ & $190$ & $\mathbf{0.2785}$ & $0.00$ & $\mathbf{0}$ & $447.98$ & & $\mathbf{0.2785}$ & $\mathbf{0.2785}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.19}$ \\
+$94$ & $23$ & $1$ & $190$ & $\mathbf{0.4043}$ & $0.00$ & $\mathbf{0}$ & $9.27$ & & $\mathbf{0.4043}$ & $\mathbf{0.4043}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.05}$ \\
+$95$ & $35$ & $10$ & $478$ & $\mathbf{0.3588}$ & $0.00$ & $\mathbf{0}$ & $2953.81$ & & $\mathbf{0.3588}$ & $\mathbf{0.3588}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.61}$ \\
+$96$ & $20$ & $1$ & $478$ & $\mathbf{0.5181}$ & $0.00$ & $\mathbf{0}$ & $3.09$ & & $\mathbf{0.5181}$ & $\mathbf{0.5181}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.05}$ \\
+$97$ & $11$ & $2$ & $1413$ & $\mathbf{0.8288}$ & $0.01$ & $\mathbf{0}$ & $24.63$ & & $\mathbf{0.8288}$ & $\mathbf{0.8288}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.01}$ \\
+$98$ & $25$ & $10$ & $1342$ & $\mathbf{0.7779}$ & $0.01$ & $\mathbf{0}$ & $67.02$ & & $\mathbf{0.7779}$ & $\mathbf{0.7779}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.12}$ \\
+$99$ & $26$ & $1$ & $1342$ & $\mathbf{0.8231}$ & $0.01$ & $\mathbf{0}$ & $15.38$ & & $\mathbf{0.8231}$ & $\mathbf{0.8231}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.13}$ \\
+$100$ & $17$ & $1$ & $1413$ & $\mathbf{0.7815}$ & $0.01$ & $\mathbf{0}$ & $5.83$ & & $\mathbf{0.7815}$ & $\mathbf{0.7815}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{0.02}$ \\
+\end{longtable}
+
+\begin{longtable}{@{}rrrrrrrr@{\hspace{6pt}}c@{\hspace{6pt}}rrrrr@{}}
+\caption{Comparativo entre o modelo e a meta-heurística -- instâncias com $n > 50$} \label{tab:heuristic_vs_mip_gt50} \\
+\toprule
+& & & & \multicolumn{4}{c}{Modelo} & & \multicolumn{5}{c}{Meta-heurística} \\
+\cmidrule{5-8} \cmidrule{10-14}
+\# & $n$ & $M$ & $H$ & \makebox[2.8em][c]{FO} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap$_{\text{LB}}$\\(\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tarefas não\\Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\(s)\end{tabular}} & & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Melhor\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap\\Médio$_{\text{UB}}$ (\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média Tarefas\\não Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\Médio (s)\end{tabular}} \\
+\midrule
+\endfirsthead
+
+\toprule
+& & & & \multicolumn{4}{c}{Modelo} & & \multicolumn{5}{c}{Meta-heurística} \\
+\cmidrule{5-8} \cmidrule{10-14}
+\# & $n$ & $M$ & $H$ & \makebox[2.8em][c]{FO} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap$_{\text{LB}}$\\(\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tarefas não\\Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\(s)\end{tabular}} & & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Melhor\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média\\FO\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Gap\\Médio$_{\text{UB}}$ (\%)\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Média Tarefas\\não Alocadas\end{tabular}} & {\renewcommand{\arraystretch}{0.95}\begin{tabular}[b]{@{}c@{}}Tempo\\Médio (s)\end{tabular}} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+$1$ & $51$ & $10$ & $190$ & $\mathbf{9691.6806}$ & $99.99$ & $\mathbf{1}$ & $3758.78$ & & $\mathbf{9691.6806}$ & $\mathbf{9691.6806}$ & $0.00$ & $\mathbf{1.00}$ & $\mathbf{3.69}$ \\
+$2$ & $65$ & $10$ & $1342$ & $\mathbf{0.6731}$ & $0.00$ & $\mathbf{0}$ & $1245.36$ & & $\mathbf{0.6731}$ & $\mathbf{0.6731}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{9.83}$ \\
+$3$ & $68$ & $1$ & $478$ & $\mathbf{1631.3736}$ & $1.04$ & $\mathbf{0}$ & $3614.30$ & & $1631.3742$ & $1631.3742$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{13.77}$ \\
+$4$ & $74$ & $1$ & $478$ & $\mathbf{0.3955}$ & $4.42$ & $\mathbf{0}$ & $3621.68$ & & $\mathbf{0.3955}$ & $\mathbf{0.3955}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{33.44}$ \\
+$5$ & $62$ & $10$ & $766$ & $\mathbf{0.6287}$ & $0.00$ & $\mathbf{0}$ & $2639.69$ & & $\mathbf{0.6287}$ & $\mathbf{0.6287}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{10.36}$ \\
+$6$ & $68$ & $1$ & $766$ & $\mathbf{0.5678}$ & $0.86$ & $\mathbf{0}$ & $3617.21$ & & $\mathbf{0.5678}$ & $\mathbf{0.5678}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{12.58}$ \\
+$7$ & $52$ & $1$ & $190$ & $\mathbf{9881.4948}$ & $99.99$ & $\mathbf{1}$ & $3605.96$ & & $\mathbf{9881.4948}$ & $\mathbf{9881.4948}$ & $0.00$ & $\mathbf{1.00}$ & $\mathbf{4.97}$ \\
+$8$ & $53$ & $10$ & $478$ & $\mathbf{0.4476}$ & $0.00$ & $\mathbf{0}$ & $2354.97$ & & $\mathbf{0.4476}$ & $\mathbf{0.4476}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{4.47}$ \\
+$9$ & $56$ & $1$ & $261$ & $\mathbf{409276.2592}$ & $3.76$ & $\mathbf{28}$ & $3614.32$ & & $409276.2636$ & $409276.2636$ & $0.00$ & $\mathbf{28.00}$ & $\mathbf{5.36}$ \\
+$10$ & $64$ & $1$ & $478$ & $\mathbf{61622.4694}$ & $64.64$ & $\mathbf{2}$ & $3614.38$ & & $\mathbf{61622.4694}$ & $61640.3710$ & $0.03$ & $\mathbf{2.00}$ & $\mathbf{33.70}$ \\
+$11$ & $61$ & $1$ & $1342$ & $\mathbf{0.2376}$ & $0.00$ & $\mathbf{0}$ & $218.51$ & & $\mathbf{0.2376}$ & $\mathbf{0.2376}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{5.49}$ \\
+$12$ & $51$ & $2$ & $1413$ & $\mathbf{432592.4483}$ & $0.00$ & $\mathbf{6}$ & $462.00$ & & $\mathbf{432592.4483}$ & $\mathbf{432592.4483}$ & $0.00$ & $\mathbf{6.00}$ & $\mathbf{4.78}$ \\
+$13$ & $51$ & $2$ & $1413$ & $\mathbf{208.4481}$ & $0.00$ & $\mathbf{0}$ & $664.58$ & & $\mathbf{208.4481}$ & $208.4483$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{8.75}$ \\
+$14$ & $51$ & $1$ & $1054$ & $\mathbf{0.3298}$ & $0.01$ & $\mathbf{0}$ & $73.68$ & & $\mathbf{0.3298}$ & $\mathbf{0.3298}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{2.50}$ \\
+$15$ & $80$ & $1$ & $1342$ & $\mathbf{0.2734}$ & $0.85$ & $\mathbf{0}$ & $3656.89$ & & $\mathbf{0.2734}$ & $\mathbf{0.2734}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{21.88}$ \\
+$16$ & $80$ & $1$ & $1054$ & $\mathbf{0.5985}$ & $0.55$ & $\mathbf{0}$ & $3613.83$ & & $\mathbf{0.5985}$ & $\mathbf{0.5985}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{17.54}$ \\
+$17$ & $59$ & $1$ & $1054$ & $\mathbf{0.6644}$ & $0.13$ & $\mathbf{0}$ & $3621.22$ & & $\mathbf{0.6644}$ & $\mathbf{0.6644}$ & $0.00$ & $\mathbf{0.00}$ & $\mathbf{4.47}$ \\
+\end{longtable}
+}
